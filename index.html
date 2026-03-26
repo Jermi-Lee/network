@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Fundamentals - Complete Notes</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            line-height: 1.7;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 2px solid #e63946;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e63946, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        .header .subtitle {
+            color: #888;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+        .header .tags {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .header .tag {
+            background: rgba(230, 57, 70, 0.15);
+            border: 1px solid rgba(230, 57, 70, 0.3);
+            color: #e63946;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* Container */
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px 15px; }
+
+        /* Navigation - mobile friendly */
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+        .nav-links a {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        /* Chapter Section */
+        .chapter {
+            background: #111;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid #222;
+        }
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #333;
+        }
+        .chapter-header h2 {
+            font-size: 1.6rem;
+            color: #e63946;
+            margin-bottom: 8px;
+        }
+        .chapter-header .lecture {
+            background: #e63946;
+            color: #fff;
+            padding: 4px 16px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .chapter-header p { color: #888; font-size: 0.9rem; }
+
+        /* Knowledge Card */
+        .knowledge-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .knowledge-header {
+            padding: 16px 20px;
+            background: #1a1a1a;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .knowledge-header:hover { background: #222; }
+        .knowledge-header h3 { font-size: 1rem; color: #fff; }
+        .toggle { color: #e63946; font-size: 1.5rem; transition: transform 0.3s; }
+        .knowledge-card.open .toggle { transform: rotate(45deg); }
+        .knowledge-body { display: none; padding: 20px; border-top: 1px solid #333; }
+        .knowledge-card.open .knowledge-body { display: block; }
+
+        /* PPT Box */
+        .ppt-box {
+            background: #0d0d0d;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .ppt-box h4 { color: #4ecdc4; margin-bottom: 12px; }
+        .ppt-box p { color: #ccc; font-size: 0.9rem; margin-bottom: 8px; }
+
+        .translate-btn {
+            background: #4ecdc4;
+            color: #000;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin: 10px 0;
+        }
+        .translate-btn:hover { background: #3dbdb5; }
+
+        .translated-box {
+            background: rgba(78, 205, 196, 0.1);
+            border: 1px solid #4ecdc4;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            display: none;
+        }
+        .translated-box.show { display: block; }
+        .translated-box h4 { color: #4ecdc4; margin-bottom: 10px; }
+        .translated-box p { color: #ccc; font-size: 0.9rem; }
+
+        /* Table */
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.85rem; }
+        th { background: #e63946; padding: 8px 12px; text-align: left; }
+        td { padding: 6px 12px; border: 1px solid #333; }
+        tr:nth-child(even) { background: #1a1a1a; }
+
+        /* Tip Box */
+        .tip-box {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid #ffd700;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .tip-box strong { color: #ffd700; }
+
+        /* Question Card */
+        .question-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            margin: 25px 0;
+            overflow: hidden;
+        }
+        .question-header {
+            padding: 12px 18px;
+            background: #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .question-header h4 { color: #e63946; font-size: 0.95rem; }
+        .year-badge {
+            background: #e63946;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+        }
+        .question-body { padding: 18px; }
+
+        .tag-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+        .tag {
+            background: rgba(230, 57, 70, 0.2);
+            border: 1px solid #e63946;
+            color: #e63946;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+        }
+
+        .sub-q {
+            background: #222;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 12px 0;
+            border-left: 3px solid #e63946;
+        }
+        .sub-q-title { color: #ffd700; font-weight: 700; margin-bottom: 8px; font-size: 0.9rem; }
+        .sub-q-content { color: #ddd; font-size: 0.9rem; }
+
+        .reasoning, .answer {
+            border-radius: 8px;
+            padding: 12px;
+            margin: 12px 0;
+        }
+        .reasoning {
+            background: rgba(78, 205, 196, 0.1);
+            border: 1px solid #4ecdc4;
+        }
+        .answer {
+            background: rgba(230, 57, 70, 0.1);
+            border: 1px solid #e63946;
+        }
+        .reasoning-title, .answer-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        .reasoning-title { color: #4ecdc4; }
+        .answer-title { color: #e63946; }
+        .reasoning ol, .answer p, .answer table { color: #ccc; font-size: 0.9rem; }
+        .reasoning ol { padding-left: 18px; }
+        .reasoning li { margin-bottom: 6px; }
+
+        /* Related Questions */
+        .related-questions { margin-top: 25px; }
+        .related-questions h4 {
+            color: #4ecdc4;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        /* Exam Section */
+        .exam-section {
+            background: #111;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid #222;
+        }
+        .exam-section h2 {
+            text-align: center;
+            font-size: 1.6rem;
+            color: #e63946;
+            margin-bottom: 30px;
+        }
+        .exam-year { margin-bottom: 30px; }
+        .exam-year h3 {
+            color: #e63946;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        .exam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+        }
+        .exam-thumb {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .exam-thumb:hover {
+            border-color: #e63946;
+            transform: translateY(-3px);
+        }
+        .exam-thumb img {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            background: #000;
+        }
+        .exam-thumb span {
+            display: block;
+            padding: 8px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            overflow: auto;
+            padding: 20px;
+        }
+        .modal.show { display: flex; justify-content: center; }
+        .modal-content { max-width: 900px; width: 100%; margin-top: 30px; }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+        }
+        .modal-header h3 { color: #e63946; }
+        .close-btn {
+            background: #e63946;
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .close-btn:hover { background: #c1121f; }
+        .modal-body img {
+            width: 100%;
+            background: #000;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* ========== Mobile Responsive ========== */
+        @media (max-width: 768px) {
+            .header { padding: 40px 15px; }
+            .header h1 { font-size: 1.8rem; }
+            .header .subtitle { font-size: 0.85rem; }
+            .header .tags { gap: 8px; }
+            .header .tag { font-size: 0.75rem; padding: 4px 10px; }
+
+            .nav-links { gap: 6px; margin-bottom: 20px; }
+            .nav-links a { padding: 6px 8px; font-size: 0.7rem; border-radius: 6px; }
+
+            .container { padding: 15px 10px; }
+
+            .chapter { padding: 20px 15px; margin-bottom: 30px; border-radius: 12px; }
+            .chapter-header h2 { font-size: 1.3rem; }
+            .chapter-header p { font-size: 0.8rem; }
+
+            .knowledge-card { margin-bottom: 15px; border-radius: 10px; }
+            .knowledge-header { padding: 12px 15px; }
+            .knowledge-header h3 { font-size: 0.9rem; }
+            .knowledge-body { padding: 15px; }
+
+            .ppt-box { padding: 15px; margin: 12px 0; }
+            .ppt-box h4 { font-size: 0.9rem; }
+            .ppt-box p { font-size: 0.85rem; }
+
+            table { font-size: 0.75rem; }
+            th, td { padding: 5px 8px; }
+
+            .question-card { margin: 18px 0; border-radius: 10px; }
+            .question-header { padding: 10px 12px; }
+            .question-header h4 { font-size: 0.85rem; }
+            .question-body { padding: 12px; }
+            .sub-q { padding: 10px; }
+            .sub-q-title { font-size: 0.85rem; }
+            .sub-q-content { font-size: 0.85rem; }
+            .reasoning, .answer { padding: 10px; }
+            .reasoning-title, .answer-title { font-size: 0.85rem; }
+            .reasoning ol, .answer p { font-size: 0.85rem; }
+
+            .exam-section { padding: 20px 15px; }
+            .exam-section h2 { font-size: 1.3rem; }
+            .exam-year h3 { font-size: 1rem; }
+            .exam-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 10px;
+            }
+            .exam-thumb img { height: 180px; }
+            .exam-thumb span { font-size: 0.7rem; }
+
+            .modal { padding: 10px; }
+            .modal-content { margin-top: 20px; }
+            .modal-header { padding-bottom: 10px; margin-bottom: 15px; }
+            .modal-header h3 { font-size: 1rem; }
+            .modal-body img { padding: 5px; }
+
+            .tip-box { padding: 12px; }
+            .translated-box { padding: 12px; }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 { font-size: 1.5rem; }
+            .header .tags { flex-direction: column; align-items: center; }
+            .nav-links { gap: 5px; }
+            .nav-links a { padding: 5px 7px; font-size: 0.65rem; }
+
+            .exam-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            .exam-thumb img { height: 150px; }
+
+            table { display: block; overflow-x: auto; }
+        }
+
+        /* Navigation Links */
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+        .nav-links a {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        .nav-links a:hover { border-color: #e63946; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🖥️ Network Fundamentals</h1>
+    <p class="subtitle">ITE3102 · Past Paper Analysis by Knowledge Point</p>
+    <div class="tags">
+        <span class="tag">📚 4个章节</span>
+        <span class="tag">📝 7份原试题</span>
+        <span class="tag">🎯 知识点精讲</span>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- Navigation -->
+    <div class="nav-links">
+        <a href="#ch1">Ch1: Network Models</a>
+        <a href="#ch2">Ch2: Ethernet</a>
+        <a href="#ch3">Ch3: IPv4</a>
+        <a href="#ch4">Ch4: IPv6</a>
+        <a href="#exams">📄 完整原试题</a>
+    </div>
+
+    <!-- ========== CHAPTER 1 ========== -->
+    <section class="chapter" id="ch1">
+        <div class="chapter-header">
+            <span class="lecture">Lecture 3</span>
+            <h2>📖 Chapter 1: Network Models</h2>
+            <p>OSI 7层模型 · TCP/IP 4层模型 · PDU封装 · 应用层协议</p>
+        </div>
+
+        <!-- OSI 7层 -->
+        <div class="knowledge-card open" id="ch1-osi7">
+            <div class="knowledge-header" onclick="toggleCard(this)">
+                <h3>📌 OSI 7层结构</h3>
+                <span class="toggle">+</span>
+            </div>
+            <div class="knowledge-body">
+                <div class="ppt-box">
+                    <h4>📖 PPT原文</h4>
+                    <p>The Rules, Protocols, Protocol Suites, Standards Organizations, Reference Models, Data Encapsulation, Data Access</p>
+                    <p>Benefits: Assist in protocol design, Prevent technology changes affecting other layers, Foster competition, Provide common language</p>
+                    <button class="translate-btn" onclick="toggleTranslate(this)">🌐 翻译成中文</button>
+                    <div class="translated-box">
+                        <h4>📝 中文翻译</h4>
+                        <p>规则、协议、协议族、标准组织、参考模型、数据封装、数据访问</p>
+                        <p>分层模型好处：协助协议设计、防止某层技术变化影响其他层、促进竞争、提供通用语言</p>
+                    </div>
+                </div>
+
+                <table>
+                    <tr><th>层</th><th>名称</th><th>英文</th><th>主要功能</th></tr>
+                    <tr><td>7</td><td>应用层</td><td>Application</td><td>网络应用服务</td></tr>
+                    <tr><td>6</td><td>表示层</td><td>Presentation</td><td>数据格式、加密、压缩</td></tr>
+                    <tr><td>5</td><td>会话层</td><td>Session</td><td>会话管理</td></tr>
+                    <tr><td>4</td><td>传输层</td><td>Transport</td><td>端到端连接、可靠性</td></tr>
+                    <tr><td>3</td><td>网络层</td><td>Network</td><td>逻辑寻址、路由</td></tr>
+                    <tr><td>2</td><td>数据链路层</td><td>Data Link</td><td>物理寻址、帧封装</td></tr>
+                    <tr><td>1</td><td>物理层</td><td>Physical</td><td>比特传输</td></tr>
+                </table>
+
+                <div class="tip-box">
+                    <strong>💡 记忆口诀：</strong>All People Seem To Need Data Processing<br>
+                    <span style="color:#888;">(Physical → Data Link → Network → Transport → Session → Presentation → Application)</span>
+                </div>
+
+                <div class="related-questions">
+                    <h4>📝 相关考题</h4>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h4>2016年 · 第二大题 · 第(c)(i)小题</h4>
+                            <span class="year-badge">2016 Q2(c)(i)</span>
+                        </div>
+                        <div class="question-body">
+                            <div class="tag-group"><span class="tag">OSI 7层</span></div>
+                            <div class="sub-q">
+                                <div class="sub-q-title">📋 题目</div>
+                                <div class="sub-q-content">Arrange the following OSI layers from 1 to 7: Application, Data Link, Network, Physical, Presentation, Session, Transport</div>
+                            </div>
+                            <div class="reasoning">
+                                <div class="reasoning-title">🧠 解题思路</div>
+                                <ol><li>从底层开始：Physical 是第一层</li><li>用口诀：All People Seem To Need Data Processing</li></ol>
+                            </div>
+                            <div class="answer">
+                                <div class="answer-title">✅ 答案</div>
+                                <p>1. Physical → 2. Data Link → 3. Network → 4. Transport → 5. Session → 6. Presentation → 7. Application</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h4>2022年 · 第一大题 · 第(a)小题</h4>
+                            <span class="year-badge">2022 Q1(a)</span>
+                        </div>
+                        <div class="question-body">
+                            <div class="tag-group"><span class="tag">OSI 7层</span><span class="tag">PDU封装</span></div>
+                            <div class="sub-q">
+                                <div class="sub-q-title">📋 题目</div>
+                                <div class="sub-q-content">Fill in the OSI model table with layer names and PDU</div>
+                            </div>
+                            <div class="answer">
+                                <div class="answer-title">✅ 答案</div>
+                                <table>
+                                    <tr><th>OSI Layer</th><th>PDU</th></tr>
+                                    <tr><td>Application</td><td>Data</td></tr>
+                                    <tr><td>Presentation</td><td>Data</td></tr>
+                                    <tr><td>Session</td><td>Data</td></tr>
+                                    <tr><td>Transport</td><td>Segment</td></tr>
+                                    <tr><td>Network</td><td>Packet</td></tr>
+                                    <tr><td>Data Link</td><td>Frame</td></tr>
+                                    <tr><td>Physical</td><td>Bit</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PDU封装 -->
+        <div class="knowledge-card" id="ch1-pdu">
+            <div class="knowledge-header" onclick="toggleCard(this)">
+                <h3>📌 PDU（协议数据单元）</h3>
+                <span class="toggle">+</span>
+            </div>
+            <div class="knowledge-body">
+                <div class="ppt-box">
+                    <h4>📖 PPT原文</h4>
+                    <p>Encapsulation: data > segment > packet > frame > bit. De-encapsulation occurs when the process is reversed by the recipient.</p>
+                    <button class="translate-btn" onclick="toggleTranslate(this)">🌐 翻译成中文</button>
+                    <div class="translated-box">
+                        <h4>📝 中文翻译</h4>
+                        <p>封装：data → segment → packet → frame → bit。解封装是接收端逆向执行此过程。</p>
+                    </div>
+                </div>
+
+                <table>
+                    <tr><th>PDU</th><th>所在层</th><th>说明</th></tr>
+                    <tr><td>Data</td><td>Application</td><td>原始数据</td></tr>
+                    <tr><td>Segment</td><td>Transport</td><td>TCP/UDP数据段</td></tr>
+                    <tr><td>Packet</td><td>Network</td><td>IP数据包</td></tr>
+                    <tr><td>Frame</td><td>Data Link</td><td>数据链路帧</td></tr>
+                    <tr><td>Bit</td><td>Physical</td><td>比特流</td></tr>
+                </table>
+
+                <div class="related-questions">
+                    <h4>📝 相关考题</h4>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h4>2016年 · 第二大题 · 第(d)小题</h4>
+                            <span class="year-badge">2016 Q2(d)</span>
+                        </div>
+                        <div class="question-body">
+                            <div class="tag-group"><span class="tag">PDU封装</span></div>
+                            <div class="sub-q">
+                                <div class="sub-q-title">📋 题目</div>
+                                <div class="sub-q-content">(i) Write down PDU encapsulation order starting from "data"<br>(ii) At which TCP/IP layer will you find "packet"?<br>(iii) At which TCP/IP layer will you find "segment"?</div>
+                            </div>
+                            <div class="answer">
+                                <div class="answer-title">✅ 答案</div>
+                                <p><strong>(i)</strong> data → segment → packet → frame → bit</p>
+                                <p><strong>(ii)</strong> packet → Internet Layer</p>
+                                <p><strong>(iii)</strong> segment → Transport Layer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TCP/IP模型 -->
+        <div class="knowledge-card" id="ch1-tcpip">
+            <div class="knowledge-header" onclick="toggleCard(this)">
+                <h3>📌 TCP/IP 4层模型</h3>
+                <span class="toggle">+</span>
+            </div>
+            <div class="knowledge-body">
+                <div class="ppt-box">
+                    <h4>📖 PPT原文</h4>
+                    <p>TCP/IP Protocol Suite - The most common protocol suite, maintained by IETF. TCP/IP operates at: Application, Transport, Internet, Network Access layers.</p>
+                    <p>OSI layers 5-7 → Application; Layer 4 → Transport; Layer 3 → Internet; Layers 1-2 → Network Access</p>
+                    <button class="translate-btn" onclick="toggleTranslate(this)">🌐 翻译成中文</button>
+                    <div class="translated-box">
+                        <h4>📝 中文翻译</h4>
+                        <p>TCP/IP协议族 - 最常用的协议族，由IETF维护。工作在：应用层、传输层、互联网层、网络访问层。</p>
+                        <p>OSI 5-7层 → 应用层；第4层 → 传输层；第3层 → 互联网层；第1-2层 → 网络访问层</p>
+                    </div>
+                </div>
+
+                <table>
+                    <tr><th>TCP/IP 层</th><th>对应OSI层</th><th>主要协议</th></tr>
+                    <tr><td>应用层</td><td>Layer 5-7</td><td>HTTP, FTP, DNS</td></tr>
+                    <tr><td>传输层</td><td>Layer 4</td><td>TCP, UDP</td></tr>
+                    <tr><td>互联网层</td><td>Layer 3</td><td>IP, ARP</td></tr>
+                    <tr><td>网络访问层</td><td>Layer 1-2</td><td>Ethernet</td></tr>
+                </table>
+
+                <div class="related-questions">
+                    <h4>📝 相关考题</h4>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h4>2022年 · 第一大题 · 第(b)小题</h4>
+                            <span class="year-badge">2022 Q1(b)</span>
+                        </div>
+                        <div class="question-body">
+                            <div class="tag-group"><span class="tag">TCP/IP模型</span></div>
+                            <div class="sub-q">
+                                <div class="sub-q-title">📋 题目</div>
+                                <div class="sub-q-content">Which TCP/IP layer do these protocols belong to: UDP, HTTP, IP?</div>
+                            </div>
+                            <div class="answer">
+                                <div class="answer-title">✅ 答案</div>
+                                <p>UDP → Transport | HTTP → Application | IP → Internet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 应用层协议 -->
+        <div class="knowledge-card" id="ch1-protocols">
+            <div class="knowledge-header" onclick="toggleCard(this)">
+                <h3>📌 应用层协议 & 端口号</h3>
+                <span class="toggle">+</span>
+            </div>
+            <div class="knowledge-body">
+                <div class="ppt-box">
+                    <h4>📖 PPT原文</h4>
+                    <p>Common protocols: HTTP (Port 80), HTTPS (Port 443), FTP (Port 20/21), DNS (Port 53), SMTP (Port 25), POP3 (Port 110), DHCP (Port 67/68)</p>
+                    <p>A port number identifies a specific process to which a network message is forwarded when it arrives at a server.</p>
+                    <button class="translate-btn" onclick="toggleTranslate(this)">🌐 翻译成中文</button>
+                    <div class="translated-box">
+                        <h4>📝 中文翻译</h4>
+                        <p>常用协议：HTTP(80)、HTTPS(443)、FTP(20/21)、DNS(53)、SMTP(25)、POP3(110)、DHCP(67/68)</p>
+                        <p>端口号用于标识网络消息到达服务器时要转发到的特定进程。</p>
+                    </div>
+                </div>
+
+                <table>
+                    <tr><th>协议</th><th>功能</th><th>端口</th><th>传输</th></tr>
+                    <tr><td>HTTP</td><td>网页传输</td><td>80</td><td>TCP</td></tr>
+                    <tr><td>HTTPS</td><td>安全网页</td><td>443</td><td>TCP</td></tr>
+                    <tr><td>DNS</td><td>域名解析</td><td>53</td><td>UDP/TCP</td></tr>
+                    <tr><td>DHCP</td><td>动态IP分配</td><td>67/68</td><td>UDP</td></tr>
+                    <tr><td>FTP</td><td>文件传输</td><td>20/21</td><td>TCP</td></tr>
+                    <tr><td>SMTP</td><td>发送邮件</td><td>25</td><td>TCP</td></tr>
+                    <tr><td>POP3</td><td>接收邮件</td><td>110</td><td>TCP</td></tr>
+                </table>
+
+                <div class="tip-box">
+                    <strong>💡 必背端口：</strong>20/21-FTP | 22-SSH | 23-Telnet | 25-SMTP | 53-DNS | 67/68-DHCP | 80-HTTP | 110-POP3
+                </div>
+
+                <div class="related-questions">
+                    <h4>📝 相关考题</h4>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h4>2024年 · 第一大题 · 第(c)小题</h4>
+                            <span class="year-badge">2024 Q1(c)</span>
+                        </div>
+                        <div class="question-body">
+                            <div class="tag-group"><span class="tag">应用层协议</span><span class="tag">端口号</span></div>
+                            <div class="sub-q">
+                                <div class="sub-q-title">📋 题目</div>
+                                <div class="sub-q-content">Complete the application protocol table with port numbers and transport protocols</div>
+                            </div>
+                            <div class="reasoning">
+                                <div class="reasoning-title">🧠 解题思路</div>
+                                <ol><li>熟记常用端口号：HTTP=80, DNS=53, SMTP=25, POP3=110</li><li>TCP用于可靠传输，UDP用于快速无连接</li></ol>
+                            </div>
+                            <div class="answer">
+                                <div class="answer-title">✅ 答案</div>
+                                <p>HTTP-80-TCP | DNS-53-UDP | FTP-20/21-TCP | SMTP-25-TCP | POP3-110-TCP | IMAP4-143-TCP</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CHAPTER 2 ========== -->
+    <section class="chapter" id="ch2">
+        <div class="chapter-header">
+            <span class="lecture">Lecture 5</span>
+            <h2>📖 Chapter 2: Ethernet</h2>
+            <p>以太网 · MAC地址 · 数据链路层 · 网线类型 · 交换机</p>
+        </div>
+
+        <!-- 数据链路层 -->
+        <div class="knowledge-card" id="ch2-datalink">
+            <div class="knowledge-header" onclick="toggleCard(this)">
+                <h3>📌 Data Link Layer（数据链路层）</h3>
+                <span class="toggle">+</span>
+            </div>
+            <div class="knowledge-body">
+                <div class="ppt-box">
+                    <h4>📖 PPT原文</h4>
+                    <p>Data Link layer divided into two sublayers: LLC (Logical Link Control) and MAC (Media Access Control).</p>
+                    <p>LLC: Communicates with upper layers, identifies frames. MAC: Hardware implementation, encapsulation, media access control.</p>
+                    <button class="translate-btn" onclick="toggleTranslate(this)">🌐 翻译成中文</button>
+                    <div class="translated-box">
+                        <h4>📝 中文翻译</h4>
+                        <p>数据链路层分为两个子层：LLC（逻辑链路控制）和MAC（媒体访问控制）。</p>
+                        <p>LLC：与上层通信，标识帧。MAC：硬件实现，封装，媒体访问控制。</p>
+                    </div>
+                </div>
+
+                <table>
+                    <tr><th>子层</th><th>全称</th><th>功能</th></tr>
+                    <tr><td>LLC</td><td>Logical Link Control</td><td>与上层通信、帧标识</td></tr>
+                    <tr><td>MAC</td><td>Media Access Control</td><td>硬件实现、封装、媒体访问</td></tr>
+                </table>
+
+                <div class="related-questions">
+                    <h4>📝 相关考题</h4>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h4>2024年 · 第三大题 · 第(c)(i)小题</h4>
+                            <span class="year-badge">2024 Q3(c)(i)</span>
+                        </div>
+                        <div class="question-body">
+                            <div class="tag-group"><span class="tag">数据链路层</span></div>
+                            <div class="sub-q">
+                                <div class="sub-q-title">📋 题目</div>
+                                <div class="sub-q-content">Name TWO sublayers of Data Link Layer and give ONE responsibility of the lower layer (MAC sublayer).</div>
+                            </div>
+                            <div class="answer">
+                                <div class="answer-title">✅ 答案</div>
+                                <p><strong>Two sublayers:</strong> LLC and MAC</p>
+                                <p><strong>MAC responsibility:</strong> Data encapsulation, MAC addressing, Media access control</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 网线类型 -->
+        <div class="knowledge-card" id="ch2-cable">
+            <div class="knowledge-header" onclick="toggleCard(this)">
+                <h3>📌 Cable Types（网线类型）</h3>
+                <span class="toggle">+</span>
+            </div>
+            <div class="knowledge-body">
+                <div class="ppt-box">
+                    <h4>📖 PPT原文</h4>
+                    <p>Straight-through cable: Connect different device types (PC to Switch, PC to Router). Crossover cable: Connect same device types (PC to PC, Router to Router, Switch to Switch).</p>
+                    <p>Rollover cable: Connect device to Console port (reversed pinouts on both ends).</p>
+                    <button class="translate-btn" onclick="toggleTranslate(this)">🌐 翻译成中文</button>
+                    <div class="translated-box">
+                        <h4>📝 中文翻译</h4>
+                        <p>直通线：连接不同类型设备（PC到交换机、PC到路由器）。交叉线：连接相同类型设备（PC到PC、路由器到路由器、交换机到交换机）。反转线：连接设备到Console端口（两端引脚完全反转）。</p>
+                    </div>
+                </div>
+
+                <table>
+                    <tr><th>连接类型</th><th>网线</th></tr>
+                    <tr><td>PC ↔ Switch</td><td>Straight-through</td></tr>
+                    <tr><td>PC ↔ Router</td><td>Straight-through</td></tr>
+                    <tr><td>Switch ↔ Router</td><td>Straight-through</td></tr>
+                    <tr><td>PC ↔ PC</td><td>Crossover</td></tr>
+                    <tr><td>Router ↔ Router</td><td>Crossover</td></tr>
+                    <tr><td>Switch ↔ Switch</td><td>Crossover</td></tr>
+                    <tr><td>Device ↔ Console</td><td>Rollover</td></tr>
+                </table>
+
+                <div class="tip-box">
+                    <strong>💡 记忆：</strong>同类设备用Crossover，不同类用Straight-through<br>
+                    <strong>Console永远用Rollover！</strong>
+                </div>
+
+                <div class="related-questions">
+                    <h4>📝 相关考题</h4>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h4>2024年 · 第三大题 · 第(b)小题</h4>
+                            <span class="year-badge">2024 Q3(b)</span>
+                        </div>
+                        <div class="question-body">
+                            <div class="tag-group"><span class="tag">网线类型</span></div>
+                            <div class="sub-q">
+                                <div class="sub-q-title">📋 题目</div>
+                                <div class="sub-q-content">Identify cable types for Cable 1-4 based on the diagram.</div>
+                            </div>
+                            <div class="answer">
+                                <div class="answer-title">✅ 答案</div>
+                                <p>PC ↔ Switch = <strong>Straight-through</strong></p>
+                                <p>Switch ↔ Router = <strong>Straight-through</strong></p>
+                                <p>Router ↔ Router = <strong>Crossover</strong></p>
+                                <p>PC ↔ Console = <strong>Rollover</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 交换机 & ARP -->
+        <div class="knowledge-card" id="ch2-switch">
+            <div class="knowledge-header" onclick="toggleCard(this)">
+                <h3>📌 Switch & ARP（交换机 & ARP）</h3>
+                <span class="toggle">+</span>
+            </div>
+            <div class="knowledge-body">
+                <div class="ppt-box">
+                    <h4>📖 PPT原文</h4>
+                    <p>Switch MAC Table (CAM Table): Learning Source MAC → Port mapping. Frame Forwarding: Known MAC → Forward to port, Unknown MAC → Flood.</p>
+                    <p>ARP: Maps IP address to MAC address. ARP Request (broadcast) → ARP Reply (unicast).</p>
+                    <button class="translate-btn" onclick="toggleTranslate(this)">🌐 翻译成中文</button>
+                    <div class="translated-box">
+                        <h4>📝 中文翻译</h4>
+                        <p>交换机MAC表（CAM表）：学习源MAC → 端口映射。帧转发：已知MAC → 从端口转发，未知MAC → 泛洪。</p>
+                        <p>ARP：将IP地址映射到MAC地址。ARP请求（广播）→ ARP回复（单播）。</p>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 Switch工作原理：</strong><br>
+                    1. 收到帧 → 学习源MAC地址<br>
+                    2. 检查目标MAC → Table中有→单播，没有→广播
+                </div>
+
+                <div class="related-questions">
+                    <h4>📝 相关考题</h4>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h4>2024年 · 第二大题</h4>
+                            <span class="year-badge">2024 Q2</span>
+                        </div>
+                        <div class="question-body">
+                            <div class="tag-group"><span class="tag">交换机</span><span class="tag">ARP</span></div>
+                            <div class="sub-q">
+                                <div class="sub-q-title">📋 题目</div>
+                                <div class="sub-q-content">(a) PC4 sends to PC3 - Which port does Switch2 receive/send? Update MAC table.<br>(b) PC3 ARP cache after sending to PC4 and PC1.</div>
+                            </div>
+                            <div class="reasoning">
+                                <div class="reasoning-title">🧠 解题思路</div>
+                                <ol><li>Switch收到帧 → 学习源MAC到对应端口</li><li>检查目标MAC → Table中有→从对应端口转发，没有→广播</li><li>ARP缓存记录IP和MAC的对应关系</li></ol>
+                            </div>
+                            <div class="answer">
+                                <div class="answer-title">✅ 答案</div>
+                                <p><strong>(a)</strong> Switch learns PC4 MAC → updates table. PC3 unknown → floods to all ports except source.</p>
+                                <p><strong>(b)</strong> ARP Cache contains: Router1 MAC (192.168.10.254), Router2 MAC (192.168.40.254)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CHAPTER 3 ========== -->
+    <section class="chapter" id="ch3">
+        <div class="chapter-header">
+            <span class="lecture">Lecture 7</span>
+            <h2>📖 Chapter 3: IPv4 Addressing</h2>
+            <p>IP地址分类 · 子网划分 · 路由表 · TCP/UDP</p>
+        </div>
+
+        <!-- IP分类 -->
+        <div class="knowledge-card" id="ch3-ipclass">
+            <div class="knowledge-header" onclick="toggleCard(this)">
+                <h3>📌 IP Address Classification（IP地址分类）</h3>
+                <span class="toggle">+</span>
+            </div>
+            <div class="knowledge-body">
+                <div class="ppt-box">
+                    <h4>📖 PPT原文</h4>
+                    <p>Class A: 0-127, Class B: 128-191, Class C: 192-223, Class D: 224-239 (Multicast), Class E: 240-255 (Reserved).</p>
+                    <p>Default Subnet Masks: Class A = /8 (255.0.0.0), Class B = /16 (255.255.0.0), Class C = /24 (255.255.255.0)</p>
+                    <button class="translate-btn" onclick="toggleTranslate(this)">🌐 翻译成中文</button>
+                    <div class="translated-box">
+                        <h4>📝 中文翻译</h4>
+                        <p>A类：0-127，B类：128-191，C类：192-223，D类：224-239（多播），E类：240-255（保留）。</p>
+                        <p>默认子网掩码：A类=/8 (255.0.0.0)，B类=/16 (255.255.0.0)，C类=/24 (255.255.255.0)</p>
+                    </div>
+                </div>
+
+                <table>
+                    <tr><th>Class</th><th>范围</th><th>默认Prefix</th><th>默认Mask</th></tr>
+                    <tr><td>A</td><td>0-127</td><td>/8</td><td>255.0.0.0</td></tr>
+                    <tr><td>B</td><td>128-191</td><td>/16</td><td>255.255.0.0</td></tr>
+                    <tr><td>C</td><td>192-223</td><td>/24</td><td>255.255.255.0</td></tr>
+                    <tr><td>D</td><td>224-239</td><td>-</td><td>多播</td></tr>
+                    <tr><td>E</td><td>240-255</td><td>-</td><td>研究</td></tr>
+                </table>
+
+                <div class="related-questions">
+                    <h4>📝 相关考题</h4>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h4>2024年 · 第四大题 · 第(a)(b)小题</h4>
+                            <span class="year-badge">2024 Q4(a)(b)</span>
+                        </div>
+                        <div class="question-body">
+                            <div class="tag-group"><span class="tag">IP分类</span><span class="tag">子网划分</span></div>
+                            <div class="sub-q">
+                                <div class="sub-q-title">📋 题目</div>
+                                <div class="sub-q-content">(a) Identify as Network/Host/Broadcast address<br>(b) Determine valid IPv4 address</div>
+                            </div>
+                            <div class="reasoning">
+                                <div class="reasoning-title">🧠 解题思路</div>
+                                <ol><li>根据Prefix计算Block size</li><li>确定Network address和Broadcast address</li><li>落在范围内的是Host address</li></ol>
+                            </div>
+                            <div class="answer">
+                                <div class="answer-title">✅ 答案</div>
+                                <p><strong>192.148.3.25/27</strong> → Host address (在.0-.31范围内)</p>
+                                <p><strong>192.168.1.8/29</strong> → Broadcast (.8 = Network address)</p>
+                                <p><strong>192.14.54.127/25</strong> → Broadcast (.127 = 边界)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 子网划分 -->
+        <div class="knowledge-card" id="ch3-subnet">
+            <div class="knowledge-header" onclick="toggleCard(this)">
+                <h3>📌 Subnetting（子网划分）</h3>
+                <span class="toggle">+</span>
+            </div>
+            <div class="knowledge-body">
+                <div class="ppt-box">
+                    <h4>📖 PPT原文</h4>
+                    <p>Formula: Usable hosts = 2^(host bits) - 2. Subnet bits borrowed from host portion.</p>
+                    <p>Block size = 256 - value of last non-255 octet.</p>
+                    <button class="translate-btn" onclick="toggleTranslate(this)">🌐 翻译成中文</button>
+                    <div class="translated-box">
+                        <h4>📝 中文翻译</h4>
+                        <p>公式：可用主机数 = 2^(主机位数) - 2。从主机位借位进行子网划分。</p>
+                        <p>Block size = 256 - 最后一个非255八位组的值。</p>
+                    </div>
+                </div>
+
+                <table>
+                    <tr><th>Prefix</th><th>Subnet Mask</th><th>Block Size</th><th>可用主机</th></tr>
+                    <tr><td>/24</td><td>255.255.255.0</td><td>1</td><td>254</td></tr>
+                    <tr><td>/25</td><td>255.255.255.128</td><td>2</td><td>126</td></tr>
+                    <tr><td>/26</td><td>255.255.255.192</td><td>4</td><td>62</td></tr>
+                    <tr><td>/27</td><td>255.255.255.224</td><td>8</td><td>30</td></tr>
+                    <tr><td>/28</td><td>255.255.255.240</td><td>16</td><td>14</td></tr>
+                    <tr><td>/29</td><td>255.255.255.248</td><td>32</td><td>6</td></tr>
+                    <tr><td>/30</td><td>255.255.255.252</td><td>64</td><td>2</td></tr>
+                </table>
+
+                <div class="tip-box">
+                    <strong>💡 计算公式：</strong><br>
+                    • 可用主机 = 2^(主机位) - 2<br>
+                    • Block size = 256 - 最后一个非255值
+                </div>
+
+                <div class="related-questions">
+                    <h4>📝 相关考题</h4>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h4>2024年 · 第四大题 · 第(c)小题</h4>
+                            <span class="year-badge">2024 Q4(c)</span>
+                        </div>
+                        <div class="question-body">
+                            <div class="tag-group"><span class="tag">子网划分</span></div>
+                            <div class="sub-q">
+                                <div class="sub-q-title">📋 题目</div>
+                                <div class="sub-q-content">Subnet /27 from 192.168.7.0, complete the subnet table.</div>
+                            </div>
+                            <div class="answer">
+                                <div class="answer-title">✅ 答案</div>
+                                <p>/27 = Block 32, 可用30主机</p>
+                                <p>Subnet 0: 192.168.7.0, Range: .1-.30, Broadcast: .31</p>
+                                <p>Subnet 1: 192.168.7.32, Range: .33-.62, Broadcast: .63</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TCP/UDP -->
+        <div class="knowledge-card" id="ch3-tcp">
+            <div class="knowledge-header" onclick="toggleCard(this)">
+                <h3>📌 TCP vs UDP</h3>
+                <span class="toggle">+</span>
+            </div>
+            <div class="knowledge-body">
+                <div class="ppt-box">
+                    <h4>📖 PPT原文</h4>
+                    <p>TCP: Connection-oriented, reliable, ordered, flow control, higher overhead. UDP: Connectionless, unreliable, no ordering, lower overhead.</p>
+                    <button class="translate-btn" onclick="toggleTranslate(this)">🌐 翻译成中文</button>
+                    <div class="translated-box">
+                        <h4>📝 中文翻译</h4>
+                        <p>TCP：面向连接、可靠、有序、流量控制、高开销。UDP：无连接、不可靠、无序、低开销。</p>
+                    </div>
+                </div>
+
+                <table>
+                    <tr><th>特性</th><th>TCP</th><th>UDP</th></tr>
+                    <tr><td>Connection</td><td>面向连接</td><td>无连接</td></tr>
+                    <tr><td>Reliable</td><td>可靠</td><td>不可靠</td></tr>
+                    <tr><td>Ordered</td><td>有序</td><td>无序</td></tr>
+                    <tr><td>Overhead</td><td>高</td><td>低</td></tr>
+                </table>
+
+                <div class="related-questions">
+                    <h4>📝 相关考题</h4>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h4>2022年 · 第五大题</h4>
+                            <span class="year-badge">2022 Q5</span>
+                        </div>
+                        <div class="question-body">
+                            <div class="tag-group"><span class="tag">TCP/UDP</span></div>
+                            <div class="sub-q">
+                                <div class="sub-q-title">📋 题目</div>
+                                <div class="sub-q-content">Compare TCP and UDP: connectionless? less overhead? reliable? ordered reconstruction?</div>
+                            </div>
+                            <div class="answer">
+                                <div class="answer-title">✅ 答案</div>
+                                <p>UDP = Connectionless, Less overhead | TCP = Reliable, Ordered reconstruction</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CHAPTER 4 ========== -->
+    <section class="chapter" id="ch4">
+        <div class="chapter-header">
+            <span class="lecture">Lecture 8</span>
+            <h2>📖 Chapter 4: IPv6 Addressing</h2>
+            <p>IPv6地址 · EUI-64 · IPv6优势</p>
+        </div>
+
+        <!-- IPv6格式 -->
+        <div class="knowledge-card" id="ch4-format">
+            <div class="knowledge-header" onclick="toggleCard(this)">
+                <h3>📌 IPv6 Address Format</h3>
+                <span class="toggle">+</span>
+            </div>
+            <div class="knowledge-body">
+                <div class="ppt-box">
+                    <h4>📖 PPT原文</h4>
+                    <p>IPv6 address is 128 bits, represented as 8 groups of 16 bits (hextets), using hexadecimal (0-9, A-F).</p>
+                    <p>Format: XXXX:XXXX:XXXX:XXXX:XXXX:XXXX:XXXX:XXXX</p>
+                    <button class="translate-btn" onclick="toggleTranslate(this)">🌐 翻译成中文</button>
+                    <div class="translated-box">
+                        <h4>📝 中文翻译</h4>
+                        <p>IPv6地址是128位，表示为8组16位（hextet），使用十六进制（0-9, A-F）。格式：XXXX:XXXX:XXXX:XXXX:XXXX:XXXX:XXXX:XXXX</p>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 对比 IPv4：</strong>IPv4是32位，IPv6是128位（地址空间大得多）
+                </div>
+            </div>
+        </div>
+
+        <!-- 缩写规则 -->
+        <div class="knowledge-card" id="ch4-abbr">
+            <div class="knowledge-header" onclick="toggleCard(this)">
+                <h3>📌 IPv6 Abbreviation Rules</h3>
+                <span class="toggle">+</span>
+            </div>
+            <div class="knowledge-body">
+                <div class="ppt-box">
+                    <h4>📖 PPT原文</h4>
+                    <p>Rule 1: Omit leading zeros in each hextet (0011 → 11). Rule 2: Use :: to represent consecutive all-zero hextets (can only use once).</p>
+                    <button class="translate-btn" onclick="toggleTranslate(this)">🌐 翻译成中文</button>
+                    <div class="translated-box">
+                        <h4>📝 中文翻译</h4>
+                        <p>规则1：省略每个hextet的前导零（0011 → 11）。规则2：用 :: 表示连续全零的hextet（只能使用一次）。</p>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 例子：</strong><br>
+                    FE80:0120:0000:0000:0000:7A09:0000:0011<br>
+                    → <strong>FE80:120::7A09:0:11</strong>
+                </div>
+
+                <div class="related-questions">
+                    <h4>📝 相关考题</h4>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h4>2024年 · 第四大题 · 第(e)(i)小题</h4>
+                            <span class="year-badge">2024 Q4(e)(i)</span>
+                        </div>
+                        <div class="question-body">
+                            <div class="tag-group"><span class="tag">IPv6缩写</span></div>
+                            <div class="sub-q">
+                                <div class="sub-q-title">📋 题目</div>
+                                <div class="sub-q-content">Abbreviate: CE14:0011:0000:6300:0000:0000:AC05:04B1</div>
+                            </div>
+                            <div class="answer">
+                                <div class="answer-title">✅ 答案</div>
+                                <p><strong>CE14:11:0:6300::AC05:4B1</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EUI-64 -->
+        <div class="knowledge-card" id="ch4-eui64">
+            <div class="knowledge-header" onclick="toggleCard(this)">
+                <h3>📌 EUI-64 Interface ID</h3>
+                <span class="toggle">+</span>
+            </div>
+            <div class="knowledge-body">
+                <div class="ppt-box">
+                    <h4>📖 PPT原文</h4>
+                    <p>EUI-64: Insert FFFE in the middle of MAC address, then flip the 7th bit (bit 6) of the first byte.</p>
+                    <p>MAC: XX-XX-XX-XX-XX-XX → EUI-64: XX-XX-XX-FF-FE-XX-XX-XX</p>
+                    <button class="translate-btn" onclick="toggleTranslate(this)">🌐 翻译成中文</button>
+                    <div class="translated-box">
+                        <h4>📝 中文翻译</h4>
+                        <p>EUI-64：在MAC地址中间插入FFFE，然后反转第一个字节的第7位（bit 6）。</p>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 步骤：</strong><br>
+                    1. MAC分成三组：C4A2 / B313 / 26D1<br>
+                    2. 中间插FFFE：B313 / FFFE / 26D1<br>
+                    3. 第七位反转：C4 → C6<br>
+                    结果：<strong>C6A2:B3FF:FE13:26D1</strong>
+                </div>
+
+                <div class="related-questions">
+                    <h4>📝 相关考题</h4>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h4>2024年 · 第四大题 · 第(e)(ii)小题</h4>
+                            <span class="year-badge">2024 Q4(e)(ii)</span>
+                        </div>
+                        <div class="question-body">
+                            <div class="tag-group"><span class="tag">EUI-64</span></div>
+                            <div class="sub-q">
+                                <div class="sub-q-title">📋 题目</div>
+                                <div class="sub-q-content">MAC C4-A2-B3-13-26-D1, create IPv6 interface ID using EUI-64</div>
+                            </div>
+                            <div class="answer">
+                                <div class="answer-title">✅ 答案</div>
+                                <p><strong>C6A2:B3FF:FE13:26D1</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== COMPLETE EXAM PAPERS ========== -->
+    <section class="exam-section" id="exams">
+        <h2>📄 完整原试题</h2>
+        <p style="text-align:center; color:#888; margin-bottom:30px;">点击图片可放大查看</p>
+
+        <div class="exam-year">
+            <h3>📅 2024 年试卷</h3>
+            <div class="exam-grid">
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/24IIIT002a-01.png" alt=""><span>Page 1</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/24IIIT002a-02.png" alt=""><span>Page 2</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/24IIIT002a-03.png" alt=""><span>Page 3</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/24IIIT002a-04.png" alt=""><span>Page 4</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/24IIIT002a-05.png" alt=""><span>Page 5</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/24IIIT002a-06.png" alt=""><span>Page 6</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/24IIIT002a-07.png" alt=""><span>Page 7</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/24IIIT002a-08.png" alt=""><span>Page 8</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/24IIIT002a-09.png" alt=""><span>Page 9</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/24IIIT002a-10.png" alt=""><span>Page 10</span></div>
+            </div>
+        </div>
+
+        <div class="exam-year">
+            <h3>📅 2023 年试卷</h3>
+            <div class="exam-grid">
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/23IIITLW001a-1.png" alt=""><span>Page 1</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/23IIITLW001a-2.png" alt=""><span>Page 2</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/23IIITLW001a-3.png" alt=""><span>Page 3</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/23IIITLW001a-4.png" alt=""><span>Page 4</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/23IIITLW001a-5.png" alt=""><span>Page 5</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/23IIITLW001a-6.png" alt=""><span>Page 6</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/23IIITLW001a-7.png" alt=""><span>Page 7</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/23IIITLW001a-8.png" alt=""><span>Page 8</span></div>
+            </div>
+        </div>
+
+        <div class="exam-year">
+            <h3>📅 2022 年试卷</h3>
+            <div class="exam-grid">
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/22IIITLW002-1.png" alt=""><span>Page 1</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/22IIITLW002-2.png" alt=""><span>Page 2</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/22IIITLW002-3.png" alt=""><span>Page 3</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/22IIITLW002-4.png" alt=""><span>Page 4</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/22IIITLW002-5.png" alt=""><span>Page 5</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/22IIITLW002-6.png" alt=""><span>Page 6</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/22IIITLW002-7.png" alt=""><span>Page 7</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/22IIITLW002-8.png" alt=""><span>Page 8</span></div>
+            </div>
+        </div>
+
+        <div class="exam-year">
+            <h3>📅 2021 年试卷</h3>
+            <div class="exam-grid">
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/21ITTM001-1.png" alt=""><span>Page 1</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/21ITTM001-2.png" alt=""><span>Page 2</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/21ITTM001-3.png" alt=""><span>Page 3</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/21ITTM001-4.png" alt=""><span>Page 4</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/21ITTM001-5.png" alt=""><span>Page 5</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/21ITTM001-6.png" alt=""><span>Page 6</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/21ITTM001-7.png" alt=""><span>Page 7</span></div>
+            </div>
+        </div>
+
+        <div class="exam-year">
+            <h3>📅 2018 年试卷</h3>
+            <div class="exam-grid">
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/18IIIITTM001-1.png" alt=""><span>Page 1</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/18IIIITTM001-2.png" alt=""><span>Page 2</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/18IIIITTM001-3.png" alt=""><span>Page 3</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/18IIIITTM001-4.png" alt=""><span>Page 4</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/18IIIITTM001-5.png" alt=""><span>Page 5</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/18IIIITTM001-6.png" alt=""><span>Page 6</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/18IIIITTM001-7.png" alt=""><span>Page 7</span></div>
+            </div>
+        </div>
+
+        <div class="exam-year">
+            <h3>📅 2017 年试卷</h3>
+            <div class="exam-grid">
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/17IIIITTM001-1.png" alt=""><span>Page 1</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/17IIIITTM001-2.png" alt=""><span>Page 2</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/17IIIITTM001-3.png" alt=""><span>Page 3</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/17IIIITTM001-4.png" alt=""><span>Page 4</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/17IIIITTM001-5.png" alt=""><span>Page 5</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/17IIIITTM001-6.png" alt=""><span>Page 6</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/17IIIITTM001-7.png" alt=""><span>Page 7</span></div>
+            </div>
+        </div>
+
+        <div class="exam-year">
+            <h3>📅 2016 年试卷</h3>
+            <div class="exam-grid">
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/16ITTM001-01.png" alt=""><span>Page 1</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/16ITTM001-02.png" alt=""><span>Page 2</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/16ITTM001-03.png" alt=""><span>Page 3</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/16ITTM001-04.png" alt=""><span>Page 4</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/16ITTM001-05.png" alt=""><span>Page 5</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/16ITTM001-06.png" alt=""><span>Page 6</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/16ITTM001-07.png" alt=""><span>Page 7</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/16ITTM001-08.png" alt=""><span>Page 8</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/16ITTM001-09.png" alt=""><span>Page 9</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/16ITTM001-10.png" alt=""><span>Page 10</span></div>
+                <div class="exam-thumb" onclick="openModal(this.querySelector('img').src)"><img src="pages/16ITTM001-11.png" alt=""><span>Page 11</span></div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<div class="footer">
+    Network Fundamentals (ITE3102) · Complete Notes · 2026-03-26
+</div>
+
+<!-- Modal -->
+<div class="modal" id="examModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>查看试卷</h3>
+            <button class="close-btn" onclick="closeExam()">关闭</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+    function toggleCard(header) {
+        header.parentElement.classList.toggle('open');
+    }
+
+    function toggleTranslate(btn) {
+        const box = btn.nextElementSibling;
+        if (box.classList.contains('show')) {
+            box.classList.remove('show');
+            btn.textContent = '🌐 翻译成中文';
+        } else {
+            box.classList.add('show');
+            btn.textContent = '📖 显示原文';
+        }
+    }
+
+    function openModal(src) {
+        const modal = document.getElementById('examModal');
+        const body = document.getElementById('modalBody');
+        body.innerHTML = `<img src="${src}">`;
+        modal.classList.add('show');
+    }
+
+    function closeExam() {
+        document.getElementById('examModal').classList.remove('show');
+    }
+</script>
+
+</body>
+</html>
